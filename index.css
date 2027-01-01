@@ -69,3 +69,33 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* --- Prometheus Origins (Phase 3.6 Golden Emblem) --- */
+/* Moved out of the original snippet's dangerouslySetInnerHTML <style>:
+   no global `body { margin: 0; overflow: hidden }` side effects. */
+
+@keyframes pulse-embers {
+  0%, 100% { opacity: 0.2; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.35; transform: translateX(-50%) scale(1.05); }
+}
+
+.animate-pulse-embers {
+  animation: pulse-embers 8s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-embers,
+  .animate-spin-slow,
+  .animate-shimmer {
+    animation: none;
+  }
+}
